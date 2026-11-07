@@ -341,7 +341,8 @@ footer img{height:32px; width:auto}
     </div>
   </div>
 
-  <form id="kontaktskjema" novalidate>
+  <form id="kontaktskjema" action="https://formspree.io/f/mljjknva" method="POST" novalidate>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <div class="row">
       <div class="field"><label for="navn">Navn</label><input id="navn" name="navn" type="text" autocomplete="name" required></div>
       <div class="field"><label for="bedrift">Bedrift</label><input id="bedrift" name="bedrift" type="text" autocomplete="organization"></div>
@@ -355,7 +356,7 @@ footer img{height:32px; width:auto}
     </div>
     <div class="field"><label for="melding">Melding</label><textarea id="melding" name="melding" rows="4"></textarea></div>
     <button type="submit" class="btn btn-red">Send forespørsel</button>
-    <p class="form-note" id="form-note">Forespørselen åpnes i e-postprogrammet ditt. Du kan også sende direkte til <a href="mailto:performostudios@gmail.com">performostudios@gmail.com</a>.</p>
+    <p class="form-note" id="form-note" role="status" aria-live="polite">Vi svarer normalt innen én virkedag.</p>
   </form>
 </section>
 </main>
@@ -371,19 +372,32 @@ footer img{height:32px; width:auto}
     a.addEventListener('click', function () { document.getElementById('pakke').value = a.dataset.pakke; });
   });
 
-  // Skjemaet åpner en ferdig utfylt e-post (fungerer på statiske sider som GitHub Pages)
+  // Skjemaet sendes via Formspree til performostudios@gmail.com
   document.getElementById('kontaktskjema').addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = e.target, note = document.getElementById('form-note');
-    if (!f.navn.value.trim() || !f.epost.value.trim()) {
-      note.textContent = 'Fyll inn navn og e-post før du sender.';
+    var f = e.target, note = document.getElementById('form-note'), btn = f.querySelector('button[type=submit]');
+    var epostOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.epost.value.trim());
+    if (!f.navn.value.trim() || !epostOk) {
+      note.textContent = 'Fyll inn navn og en gyldig e-postadresse.';
       note.style.color = '#ff5a52';
       return;
     }
-    var subject = 'Forespørsel fra ' + (f.bedrift.value.trim() || f.navn.value.trim());
-    var body = 'Navn: ' + f.navn.value + '\nBedrift: ' + f.bedrift.value + '\nE-post: ' + f.epost.value +
-               '\nPakke: ' + f.pakke.value + '\n\n' + f.melding.value;
-    window.location.href = 'mailto:performostudios@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    var data = new FormData(f);
+    data.append('_subject', 'Ny forespørsel fra ' + (f.bedrift.value.trim() || f.navn.value.trim()));
+    btn.disabled = true; btn.textContent = 'Sender…'; note.style.color = '';
+    fetch(f.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error();
+        f.reset();
+        btn.textContent = 'Sendt';
+        note.textContent = 'Takk! Vi tar kontakt så snart som mulig, normalt innen én virkedag.';
+        note.style.color = '#7ddc8a';
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'Send forespørsel';
+        note.innerHTML = 'Noe gikk galt. Send oss gjerne en e-post på <a href="mailto:performostudios@gmail.com">performostudios@gmail.com</a>.';
+        note.style.color = '#ff5a52';
+      });
   });
 </script>
 </body>
