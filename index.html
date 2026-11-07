@@ -7,7 +7,13 @@
 <meta name="description" content="Performo Studios lager TikTok- og Instagram-videoer for bedrifter i Oslo. Faste månedlige pakker, filmet hos dere og klart til publisering.">
 <meta property="og:title" content="Performo Studios | Video for TikTok og Instagram i Oslo">
 <meta property="og:description" content="Fast videoinnhold for sosiale medier, filmet hos dere og klart til publisering.">
-<meta property="og:image" content="performo-logo.png">
+<meta property="og:image" content="https://performostudios.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://performostudios.com/">
+<meta property="og:locale" content="nb_NO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://performostudios.com/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d0d0e">
 <link rel="icon" href="performo-logo.png">
@@ -73,7 +79,6 @@ p{margin:0}
 .reel{position:relative; flex:0 1 200px; aspect-ratio:9/16; border-radius:20px; overflow:hidden; background:var(--card); border:1px solid #2a2a2e}
 .reel.big{flex-basis:230px}
 .reel video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
-.reel .ph{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:16px; font-size:14px; color:#8f8b83}
 @media (max-width:960px){ .hero{grid-template-columns:1fr; gap:48px; padding-top:56px; padding-bottom:72px} .reels{justify-content:center} }
 @media (max-width:480px){ .reels{gap:10px} .reel{border-radius:14px} }
 
@@ -86,9 +91,9 @@ p{margin:0}
 .logo{display:flex; align-items:center; padding:0 56px; opacity:.55; filter:grayscale(1); transition:opacity .3s, filter .3s}
 .logo:hover{opacity:1; filter:none}
 .logo img{width:auto}
-.l-bd{height:72px} .l-sa{height:24px} .l-sm{height:64px}
+.l-bd{height:72px} .l-sa{height:19px} .l-sm{height:60px}
 @keyframes scroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
-@media (max-width:760px){ .logo{padding:0 32px} .l-bd{height:54px} .l-sa{height:18px} .l-sm{height:48px} }
+@media (max-width:760px){ .logo{padding:0 32px} .l-bd{height:54px} .l-sa{height:14px} .l-sm{height:44px} }
 @media (prefers-reduced-motion:reduce){ .track{animation:none; flex-wrap:wrap; justify-content:center; width:auto} .track [aria-hidden="true"]{display:none} }
 
 /* Sections */
@@ -149,7 +154,6 @@ section.block{padding:120px var(--pad)}
 @media (max-width:520px){ .steps{grid-template-columns:1fr} }
 
 /* Quote */
-.quote-wrap{padding:0 var(--pad) 120px}
 .quote{background:var(--card); border:1px solid #26262a; border-radius:24px; padding:clamp(32px,5vw,56px) clamp(24px,5vw,64px); display:flex; flex-direction:column; gap:22px}
 .quote p{font-family:var(--display); font-weight:500; font-size:clamp(24px,2.6vw,34px); line-height:1.3}
 .quote span{color:var(--muted2)}
@@ -201,19 +205,15 @@ footer img{height:32px; width:auto}
     </div>
   </div>
 
-  <!-- VIDEOER: last opp video1.mp4, video2.mp4 og video3.mp4 ved siden av index.html -->
   <div class="reels">
     <div class="reel">
-      <span class="ph">Legg video1.mp4 på GitHub</span>
-      <video src="video1.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Eksempelvideo 1"></video>
+      <video src="video1.mp4" poster="poster1.jpg" autoplay muted loop playsinline preload="auto" aria-label="Eksempelvideo 1"></video>
     </div>
     <div class="reel big">
-      <span class="ph">Legg video2.mp4 på GitHub</span>
-      <video src="video2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Eksempelvideo 2"></video>
+      <video src="video2.mp4" poster="poster2.jpg" autoplay muted loop playsinline preload="auto" aria-label="Eksempelvideo 2"></video>
     </div>
     <div class="reel">
-      <span class="ph">Legg video3.mp4 på GitHub</span>
-      <video src="video3.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Eksempelvideo 3"></video>
+      <video src="video3.mp4" poster="poster3.jpg" autoplay muted loop playsinline preload="auto" aria-label="Eksempelvideo 3"></video>
     </div>
   </div>
 </section>
@@ -222,7 +222,6 @@ footer img{height:32px; width:auto}
   <div class="eyebrow">Stolt samarbeidspartner for</div>
   <div class="marquee">
     <div class="track">
-      <!-- Ny partner? Legg til en linje i HVER av de to gruppene under. -->
       <div class="logo"><img class="l-bd" src="black-diamond.png" alt="Black Diamond"></div>
       <div class="logo"><img class="l-sa" src="spectra-auto.png" alt="Spectra Auto"></div>
       <div class="logo"><img class="l-sm" src="smaragd-motorsport.png" alt="Smaragd Motorsport"></div>
@@ -285,7 +284,7 @@ footer img{height:32px; width:auto}
       <a href="#kontakt" class="btn btn-dark" data-pakke="Start">Velg Start</a>
     </article>
     <article class="pk pop">
-      <div class="pk-top"><h3>Vekst</h3><span class="badge">Mest valgt</span></div>
+      <div class="pk-top"><h3>Vekst</h3><span class="badge">Anbefalt</span></div>
       <div class="price"><small>fra</small><strong>kr 10 000</strong><small>per måned</small></div>
       <div class="vids">8 videoer per måned</div>
       <ul>
@@ -328,14 +327,6 @@ footer img{height:32px; width:auto}
   </div>
 </section>
 
-<!-- KUNDESITAT: bytt ut teksten når du har et ekte sitat, eller slett hele denne seksjonen -->
-<div class="quote-wrap">
-  <figure class="quote" style="margin:0">
-    <p>«[Kort sitat fra en kunde om resultatet av samarbeidet]»</p>
-    <span>[Navn], [Bedrift]</span>
-  </figure>
-</div>
-
 <section class="block contact" id="kontakt">
   <div class="contact-info">
     <h2>La oss lage noe <span>sammen.</span></h2>
@@ -364,7 +355,7 @@ footer img{height:32px; width:auto}
     </div>
     <div class="field"><label for="melding">Melding</label><textarea id="melding" name="melding" rows="4"></textarea></div>
     <button type="submit" class="btn btn-red">Send forespørsel</button>
-    <p class="form-note" id="form-note">Forespørselen åpnes i e-postprogrammet ditt, klar til å sendes.</p>
+    <p class="form-note" id="form-note">Forespørselen åpnes i e-postprogrammet ditt. Du kan også sende direkte til <a href="mailto:performostudios@gmail.com">performostudios@gmail.com</a>.</p>
   </form>
 </section>
 </main>
@@ -375,13 +366,6 @@ footer img{height:32px; width:auto}
 </footer>
 
 <script>
-  // Skjul plassholder når en video faktisk finnes; skjul videoen hvis filen mangler
-  document.querySelectorAll('.reel video').forEach(function (v) {
-    var ph = v.parentElement.querySelector('.ph');
-    v.addEventListener('loadeddata', function () { if (ph) ph.style.display = 'none'; });
-    v.addEventListener('error', function () { v.style.display = 'none'; });
-  });
-
   // "Velg pakke"-knapper forhåndsvelger pakken i skjemaet
   document.querySelectorAll('[data-pakke]').forEach(function (a) {
     a.addEventListener('click', function () { document.getElementById('pakke').value = a.dataset.pakke; });
